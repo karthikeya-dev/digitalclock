@@ -1,0 +1,129 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Background Animation */
+body::before{
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(0,255,255,0.2);
+    border-radius: 50%;
+    top: 10%;
+    left: 10%;
+    filter: blur(80px);
+    animation: move1 6s infinite alternate;
+}
+
+body::after{
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(255,0,255,0.2);
+    border-radius: 50%;
+    bottom: 10%;
+    right: 10%;
+    filter: blur(80px);
+    animation: move2 6s infinite alternate;
+}
+
+@keyframes move1{
+    from{
+        transform: translateY(0px);
+    }
+    to{
+        transform: translateY(50px);
+    }
+}
+
+@keyframes move2{
+    from{
+        transform: translateX(0px);
+    }
+    to{
+        transform: translateX(-50px);
+    }
+}
+
+#container{
+    position: relative;
+    width: 450px;
+    padding: 40px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating{
+    0%{
+        transform: translateY(0px);
+    }
+    50%{
+        transform: translateY(-10px);
+    }
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+#display{
+    color: #00ffff;
+    font-size: 70px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px cyan,
+                 0 0 20px cyan,
+                 0 0 40px cyan;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow: 0 0 10px cyan,
+                     0 0 20px cyan;
+    }
+    to{
+        text-shadow: 0 0 20px cyan,
+                     0 0 40px cyan,
+                     0 0 60px cyan;
+    }
+}
+
+hr{
+    margin: 20px auto;
+    width: 80%;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+#dateDisplay{
+    color: white;
+    font-size: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: fade 2s infinite alternate;
+}
+
+@keyframes fade{
+    from{
+        opacity: 0.6;
+    }
+    to{
+        opacity: 1;
+    }
+}
